@@ -54,25 +54,33 @@ apps/api/
 │   ├── codequality/        # 代码体量/复杂度等质量 gate 测试
 │   ├── config/             # 环境变量加载与校验
 │   ├── httpserver/         # HTTP 协议层：路由、middleware、OpenAPI handler adapter、统一响应
-│   ├── modules/            # 业务模块（约 40 个，见 §7）
+│   ├── modules/            # 业务模块（46 个，见 §7）
 │   ├── openapi/            # OpenAPI 生成代码（openapi.gen.go，不得手改）
 │   ├── persistence/        # 持久化实现
 │   │   ├── entstore/        #   Ent 持久化 store（含 events outbox/inbox）
-│   │   └── redisstore/      #   Redis-backed store（scheduler / realtime / sessionaffinity）
+│   │   └── redisstore/      #   Redis-backed store（scheduler / realtime / sessionaffinity / balancereservation）
+│   ├── pkg/                # 内部通用工具包（httputil 等）
 │   ├── platform/           # 基础设施抽象
+│   │   ├── circuitbreaker/
+│   │   ├── configwatch/
 │   │   ├── crypto/
 │   │   ├── db/
+│   │   ├── eventsub/
 │   │   ├── glob/
+│   │   ├── leadergate/
+│   │   ├── localcache/
 │   │   ├── logger/
 │   │   ├── otel/
 │   │   ├── ratelimit/
-│   │   └── redis/
+│   │   ├── redis/
+│   │   ├── taskqueue/
+│   │   └── vertex/
 │   ├── testsupport/        # 测试辅助（oteltest 等）
-│   └── workers/            # 后台轮询/异步投递任务（outbox、quota_refresh、order_expirer 等，见 §4.7）
+│   └── workers/            # 后台轮询/异步投递任务（24 个：outbox、quota_refresh、order_expirer 等，见 §4.7）
 ├── ent/
-│   └── schema/             # Ent schema（70 个）
+│   └── schema/             # Ent schema（78 个）
 ├── migrations/
-│   └── postgres/           # 编号迁移（up/down，截至 000053）
+│   └── postgres/           # 编号迁移（up/down，截至 000058）
 └── go.mod
 ```
 
@@ -139,6 +147,13 @@ apps/api/
 - `otel`：trace / span。
 - `ratelimit`：限流脚本与令牌桶。
 - `glob`：模式匹配辅助。
+- `circuitbreaker`：上游熔断器。
+- `taskqueue`：异步任务队列原语。
+- `configwatch`：配置文件热加载监听。
+- `eventsub`：进程内事件订阅。
+- `leadergate`：单 leader 选举闸门（worker 去重）。
+- `localcache`：进程内缓存。
+- `vertex`：Vertex AI / Google 凭证辅助。
 
 HTTP client、时间源、对象存储等能力按需在模块或装配层注入，未单列为独立 platform 包。
 
@@ -274,7 +289,7 @@ Feedback / Audit / Metrics
 
 ## 7. 模块边界
 
-下文逐一说明的是核心业务模块的职责边界。`internal/modules` 实际包含约 40 个模块，除下列核心模块外，还包括 `users`、`totp`、`captcha`、`copilot`、`notifications`、`realtime`、`reverse_proxy`、`content_safety`、`error_passthrough`、`tls_profiles`、`user_platform_quotas`、`payload_rules`、`model_rate_limits`、`group_rate_limits`、`channel_monitors`、`scheduled_tests`、`quality_eval`、`operations`、`health_rollups`、`userattributes`、`admin_control`、`account_provisioning`、`capabilities`、`provider_adapters`、`idempotency`、`events`、`usage`、`sessionaffinity` 等。完整清单以 `apps/api/internal/modules` 目录为准；新增模块同样遵循下文及 §5 的依赖方向与 contract 约束。
+下文逐一说明的是核心业务模块的职责边界。`internal/modules` 实际包含 46 个模块，除下列核心模块外，还包括 `users`、`totp`、`captcha`、`copilot`、`notifications`、`realtime`、`reverse_proxy`、`content_safety`、`error_passthrough`、`tls_profiles`、`user_platform_quotas`、`payload_rules`、`model_rate_limits`、`group_rate_limits`、`channel_monitors`、`scheduled_tests`、`quality_eval`、`operations`、`health_rollups`、`userattributes`、`admin_control`、`account_provisioning`、`capabilities`、`provider_adapters`、`idempotency`、`events`、`usage`、`sessionaffinity` 等。完整清单以 `apps/api/internal/modules` 目录为准；新增模块同样遵循下文及 §5 的依赖方向与 contract 约束。
 
 ### 7.1 Auth
 

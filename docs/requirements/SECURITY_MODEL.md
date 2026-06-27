@@ -478,12 +478,14 @@ custom_reverse_proxy_payload
 
 ```txt
 provider_accounts.credential_ciphertext
-provider_accounts.cookie_jar_ciphertext
-provider_accounts.device_fingerprint_ciphertext
 proxies.url_ciphertext
 payment_provider_instances.config_ciphertext
 settings.value_ciphertext when is_secret = true
 ```
+
+> 注：反向代理账号的 Cookie / 设备指纹等会话状态封装在
+> `provider_accounts.credential_ciphertext` 与 `metadata_json` 内，并无独立的
+> `cookie_jar_ciphertext` / `device_fingerprint_ciphertext` 列（见 DATA_MODEL §19）。
 
 ### 5.1 加密方案
 

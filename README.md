@@ -8,7 +8,7 @@ endpoint — with built-in scheduling, quotas, billing, and audit logs.
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![Go](https://img.shields.io/badge/Go-1.26-00ADD8.svg)](apps/api/go.mod)
 [![Next.js](https://img.shields.io/badge/Next.js-16-000000.svg)](apps/web/package.json)
-[![OpenAPI](https://img.shields.io/badge/OpenAPI-361%20operations-6BA539.svg)](packages/openapi/openapi.yaml)
+[![OpenAPI](https://img.shields.io/badge/OpenAPI-447%20operations-6BA539.svg)](packages/openapi/openapi.yaml)
 [![Status](https://img.shields.io/badge/status-0.1.0%20release%20candidate-orange.svg)](specs/plans/STATUS.md)
 
 English · [简体中文](README.zh-CN.md)
@@ -36,7 +36,7 @@ their keys, routing, or data.
   cache affinity, session stickiness, priority tier, live concurrency, and cost.
 - **A full control plane.** A Next.js admin console and a self-service workspace cover accounts,
   models, keys, plans, pricing, payments, affiliate rebates, observability, and more.
-- **OpenAPI-first.** A single contract (`packages/openapi/openapi.yaml`, 361 operations) generates
+- **OpenAPI-first.** A single contract (`packages/openapi/openapi.yaml`, 447 operations) generates
   the Go server types and the TypeScript SDK; drift is gated in CI.
 
 > SRapi is a self-hosted runtime. It provides isolation and routing primitives only. It does **not**
@@ -142,7 +142,7 @@ flowchart LR
     RP -->|official-client / session| UP
 ```
 
-The backend is a modular Go monolith — ~40 domain modules behind explicit contracts, talking to
+The backend is a modular Go monolith — 46 domain modules behind explicit contracts, talking to
 PostgreSQL and Redis. The frontend is a Next.js console. Both are generated against one OpenAPI
 contract.
 
@@ -150,7 +150,7 @@ contract.
 SRapi/
 ├── apps/
 │   ├── api/                 # Go backend (gateway, scheduler, modules, workers)
-│   │   ├── internal/modules # ~40 domain modules behind contracts
+│   │   ├── internal/modules # 46 domain modules behind contracts
 │   │   ├── ent/schema       # Ent schemas (data model)
 │   │   └── migrations       # Atlas-versioned PostgreSQL migrations
 │   └── web/                 # Next.js console (admin + self-service workspace)
@@ -278,8 +278,9 @@ make check       # the full quality gate (run before pushing)
 
 `make check` runs OpenAPI lint + bundle, Go and TypeScript SDK codegen drift checks, TypeScript
 typecheck, Ent generate check, migration check, Go architecture + code-quality + tests, the examples
-check, the web lint/typecheck/build/test, and a secret scan. CI runs the same gate
-([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+check, the web lint/typecheck/build/test, and a secret scan. Run it locally before submitting a
+change. The GitHub Actions [`release` workflow](.github/workflows/release.yml) covers deploy
+preflight and container image build/scan.
 
 Common focused targets:
 

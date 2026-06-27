@@ -102,7 +102,7 @@ the contract; the generated code is mechanical. Decisions per entity:
 - `pkg/googleapi` — COVERED. SRapi's gemini + antigravity adapters
   speak Google APIs directly; no shared abstraction needed.
 - `pkg/httpclient`, `pkg/httputil` — COVERED. SRapi uses
-  `platform/eg ress`, `pkg/httputil`, and the reverse-proxy runtime's
+  the reverse-proxy runtime's egress/SSRF guard, `pkg/httputil`, and its
   `clientFor`.
 - `pkg/ip` — COVERED. SRapi uses `net` stdlib + `runtime_gateway_apikey_limits.go` for IP allow/deny.
 - `pkg/logger` — COVERED. SRapi has `platform/logger`.
