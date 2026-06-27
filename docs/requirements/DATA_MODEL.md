@@ -2,7 +2,7 @@
 
 > 状态：已落地（v0.1.0）。本文档描述的数据模型已经实现并随产品发布。
 > 真正的权威来源是仓库中的 **`apps/api/ent/schema/`（Ent schema）** 和
-> **`apps/api/migrations/postgres/up/`（Atlas 迁移，截至 `000053`）**；当本文档
+> **`apps/api/migrations/postgres/up/`（Atlas 迁移，截至 `000058`）**；当本文档
 > 与代码出现差异时，以 schema 与迁移为准。本文档保留设计取舍和分组解释，便于阅读。
 
 ## 1. 目标
@@ -2373,7 +2373,7 @@ user_totp_secrets.secret_ciphertext
 ## 20. 表清单（核心一等表）
 
 下列为已落库的核心一等表（非穷尽列表）。**权威、完整的表清单以
-`apps/api/migrations/postgres/up/`（截至 `000053`）和 `apps/api/ent/schema/` 为准**；
+`apps/api/migrations/postgres/up/`（截至 `000058`）和 `apps/api/ent/schema/` 为准**；
 本文档随迁移演进，可能滞后于代码。除下表外，还包括 §9A 的限额/配额/payload 表、
 §15B/§15C 的告警、计划巡检、渠道监控、可用性聚合、错误透传、TLS 指纹画像和用户属性表，
 以及订阅/支付/返利相关表（§12–§13）。

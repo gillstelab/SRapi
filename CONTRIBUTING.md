@@ -48,8 +48,10 @@ The HTTP contract drives the generated code, so the order matters:
 3. Implement the handler/module against the generated types.
 4. `make openapi-codegen-check` and `make openapi-ts-codegen-check` must show no drift.
 
-For data-model changes: edit the Ent schema, run `make ent-generate`, then `make migration-diff` to
-create the next numbered migration. Never edit a released migration; add a new one.
+For data-model changes: edit the Ent schema, run `make ent-generate`, then
+`make migration-diff MIGRATION_NAME=000059_short_description` to create the next numbered migration
+(the name is required and must look like `000059_short_description`). Never edit a released
+migration; add a new one.
 `make migration-check` enforces numbering and up/down pairing.
 
 ## Quality gates
@@ -62,8 +64,9 @@ make check
 
 It runs: diff-check, OpenAPI lint + bundle, Go and TypeScript SDK codegen drift checks, TypeScript
 typecheck, Ent generate check, migration check, Go architecture + code-quality + tests, the examples
-check, the web lint/typecheck/build/test, and a secret scan. CI
-([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the same `make check`.
+check, the web lint/typecheck/build/test, and a secret scan. Run it locally before pushing — there
+is no per-PR CI gate; the [`release` workflow](.github/workflows/release.yml) only runs deploy
+preflight and image build/scan.
 
 Useful focused gates: `make architecture-check`, `make code-quality-check`, `make migration-check`,
 `make api-test`, `make web-check`, `make secret-scan`.

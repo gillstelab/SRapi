@@ -281,9 +281,7 @@ name
 runtime_class
 upstream_client
 credential_ciphertext
-cookie_jar_id
-device_fingerprint_id
-egress_profile_id
+metadata_json
 proxy_id
 status
 priority
@@ -292,6 +290,11 @@ risk_level
 created_at
 updated_at
 ```
+
+> 注：Cookie / 设备指纹 / egress profile 等反向代理会话状态保存在
+> `credential_ciphertext` 与 `metadata_json` 内，并非独立的 `cookie_jar_id` /
+> `device_fingerprint_id` / `egress_profile_id` 列（权威字段以
+> `apps/api/ent/schema/provideraccount.go` 为准）。
 
 状态：
 

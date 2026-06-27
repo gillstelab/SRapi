@@ -7,7 +7,7 @@
 ## Current Snapshot
 
 status_version: 2
-updated_at: 2026-06-18
+updated_at: 2026-06-27
 
 last_completed:
 
@@ -95,6 +95,7 @@ last_completed:
 | WP-890 | Current-user notification preferences; transactional auth events non-optional. |
 | WP-900 | Low-balance notification trigger on threshold crossing, preference-aware email. |
 | WP-910 | Subscription expiry reminders at 7/3/1 days, idempotent, preference-aware. |
+| WP-920 | Account-quota notification trigger v1: snapshot scan, safe events, preference-aware outbox email. |
 | WP-930 | Verified notification contacts v1: request/verify/manage, encrypted outbox mail. |
 | WP-940 | Current-user avatar storage v1: normalized PNG upload, controlled serving. |
 | WP-950 | User auth identity directory v1: list/unbind external identities. |
@@ -183,6 +184,7 @@ last_completed:
 | A4.3 | Chat Completions streaming failover regression: primary 503 retries secondary. |
 | Quality gate | Fixed web-check Vitest localStorage sharing; `make check` now repeatable. |
 | Spec governance | Reconciled stale A5.2 guidance with implemented preset registry evidence. |
+| Docs reconciliation | Audited root + `docs/` docs vs code: rewrote AGENTS.md and root ARCHITECTURE.md (real layering + data flow); corrected counts (78 schemas, 46 modules, 24 workers), platform package list, migration ceiling 000058, and removed phantom `cookie_jar_ciphertext`/`device_fingerprint_ciphertext` columns; added missing WP-920 row; archived superseded migration drafts v2–v6 under `docs/migration/archive/`. |
 | Reference parity | OpenAI Responses/Codex compatibility: input_items, compact capability, request normalization. |
 | Gemini compatibility | `GET /v1beta/models/{model}` returns Google-shaped metadata, no credentials/lease. |
 | Reference parity | Codex upstream quota headers parsed into safe persisted quota snapshots. |
